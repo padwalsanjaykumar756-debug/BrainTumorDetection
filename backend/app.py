@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from transformers import ViTForImageClassification, ViTImageProcessor
 from PIL import Image, UnidentifiedImageError
@@ -31,6 +31,9 @@ MODEL_PATH = os.path.abspath(
 
 # Uploaded images are stored inside backend/uploads
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
+FRONTEND_FOLDER = os.path.abspath(
+    os.path.join(BASE_DIR, "..", "frontend")
+)
 
 # IMPORTANT: Correct syntax
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -113,6 +116,11 @@ if model.config.num_labels != len(classes):
 
 @app.route("/", methods=["GET"])
 def home():
+    return send_from_directory(FRONTEND_FOLDER, "index.html")
+
+
+@app.route("/api", methods=["GET"])
+def api_info():
     return jsonify({
         "success": True,
         "status": "online",
@@ -121,6 +129,11 @@ def home():
         "device": str(DEVICE),
         "classes": classes
     })
+
+
+@app.route("/<path:filename>", methods=["GET"])
+def frontend_file(filename):
+    return send_from_directory(FRONTEND_FOLDER, filename)
 
 
 # =========================================================

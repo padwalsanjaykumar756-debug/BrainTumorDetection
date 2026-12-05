@@ -26,11 +26,15 @@ env/
 *.pb
 *.ckpt
 *.tflite
+!vit_model_saved/model.safetensors
 
 # Model training checkpoints
 vit_results/
 checkpoints/
 runs/
+models/
+results/
+notebooks/
 
 # =========================
 # Large datasets
